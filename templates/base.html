@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django blog{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+        }
+        header {
+            margin-bottom: 28px;
+            padding: 20px 24px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+        header a {
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .post-entry {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+        .post-entry h2 {
+            margin: 0 0 12px;
+        }
+        .post-entry p {
+            margin: 0;
+            line-height: 1.6;
+        }
+        .empty-state {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1><a href="{% url 'home' %}">Django blog</a></h1>
+        </header>
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
